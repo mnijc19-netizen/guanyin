@@ -1,0 +1,50 @@
+<!--
+  threejs-viewer-final/index.html
+
+  This page hosts a Three.js GLB viewer.  It uses a JavaScript
+  import map to resolve module specifiers like 'three' and
+  'three/addons/' to CDN URLs.  Using an import map means the
+  application code can import modules with simple specifiers while
+  still loading resources from a trusted CDN.  The import map is
+  effective when serving this file over HTTP (e.g., via
+  http://localhost:5500/), which avoids CORS and ES module issues【620520940715887†L164-L176】.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Three.js GLB Viewer</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+    <!-- Import map to tell the browser where to find modules.  It maps
+         the 'three' specifier to a specific version of three.js on
+         unpkg and similarly for addon modules.  This ensures that
+         imports like "import * as THREE from 'three'" work without
+         error. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.182.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.182.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <!-- Load our application script.  The type="module" attribute
+         ensures the browser treats this script as an ES module. -->
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
